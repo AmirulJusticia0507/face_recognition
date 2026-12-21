@@ -12,7 +12,7 @@ Menjalankan Docker ini memberi aplikasi backend dan database lokal. Login akun D
    ```
 
    Masukkan username `superadmin` (atau username pilihanmu), email, dan password pada prompt. Password tidak disimpan di file konfigurasi.
-4. Buka `http://localhost:5173` dan pilih **Local Account**.
+4. Buka `http://localhost:5173` dan pilih **Local Account**. Backend hanya diakses dari jaringan internal Docker, jadi tidak berebut port host `8000`.
 
 Database disimpan pada volume Docker `face_data` dan media pada `face_media`, jadi data bertahan setelah container restart. `docker compose down` menghentikan aplikasi tanpa menghapus volume. Jangan jalankan `docker compose down -v` jika ingin mempertahankan data.
 

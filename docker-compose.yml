@@ -10,9 +10,6 @@ services:
     volumes:
       - face_data:/app/data
       - face_media:/app/media
-    ports:
-      - "8000:8000"
-
   frontend:
     build: ./frontend
     restart: unless-stopped
