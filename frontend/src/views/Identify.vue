@@ -7,6 +7,15 @@ const photo = ref(null)
 const preview = ref(null)
 const model = ref('ArcFace')
 const models = ['ArcFace', 'Facenet', 'VGG-Face', 'OpenFace', 'DeepFace', 'DeepID', 'Dlib']
+const modelDescriptions = {
+  ArcFace: 'Mengubah wajah menjadi embedding dengan margin sudut agar identitas berbeda lebih mudah dipisahkan. Pilihan awal yang kuat untuk pencocokan dengan akurasi tinggi.',
+  Facenet: 'Memetakan wajah ke embedding yang jaraknya mencerminkan kemiripan. Cocok sebagai pembanding serbaguna dengan keseimbangan akurasi dan kecepatan.',
+  'VGG-Face': 'Memakai jaringan konvolusional dalam yang dilatih untuk mengenali identitas wajah. Berguna sebagai model pembanding, tetapi relatif berat.',
+  OpenFace: 'Menghasilkan embedding wajah dengan arsitektur yang lebih ringan. Dapat dipilih ketika kecepatan dan kebutuhan komputasi menjadi pertimbangan.',
+  DeepFace: 'Nama model pengenalan wajah klasik berbasis jaringan dalam. Pilih untuk membandingkan hasil dengan pendekatan model yang lebih lama; ini bukan gabungan otomatis semua model.',
+  DeepID: 'Model pengenalan wajah yang belajar membedakan identitas dari fitur wajah. Berguna untuk eksperimen atau membandingkan hasil dengan model lain.',
+  Dlib: 'Menggunakan representasi wajah dari library Dlib untuk menghitung kemiripan. Dapat menjadi pembanding yang relatif praktis, dengan hasil yang bergantung pada kualitas foto dan deteksi wajah.'
+}
 const loading = ref(false)
 const result = ref(null)
 const error = ref(null)
@@ -135,6 +144,9 @@ const identifyPerson = async () => {
             <select v-model="model" class="input">
               <option v-for="m in models" :key="m" :value="m">{{ m }}</option>
             </select>
+            <p class="mt-2 text-sm text-gray-500" aria-live="polite">
+              <span class="font-medium text-gray-700">{{ model }}:</span> {{ modelDescriptions[model] }}
+            </p>
           </div>
 
           <!-- Action Buttons -->

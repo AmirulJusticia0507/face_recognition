@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     environment:
       SECRET_KEY: ${SECRET_KEY:-local-docker-key-change-before-sharing}
-      DEBUG: ${DEBUG:-True}
+      DEBUG: "True"
       DATABASE_PATH: /app/data/db.sqlite3
       FRONTEND_URL: http://localhost:5173
     volumes:

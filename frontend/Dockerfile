@@ -3,6 +3,9 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 COPY . .
+# A Docker-local frontend must call its same-origin /api proxy, never the
+# production/ngrok URL baked into .env.production.
+ENV VITE_BACKEND_URL=
 RUN npm run build
 
 FROM nginx:1.27-alpine
