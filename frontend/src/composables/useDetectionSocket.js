@@ -1,8 +1,9 @@
 import { ref } from 'vue'
 
-const WS_BASE = import.meta.env.VITE_WS_URL
-  || import.meta.env.VITE_BACKEND_URL
-  || window.location.origin
+const isFaceAiProduction = window.location.hostname === 'face-recognition-gamma-teal.vercel.app'
+const WS_BASE = isFaceAiProduction
+  ? 'https://face-recognition-production.up.railway.app'
+  : import.meta.env.VITE_WS_URL || import.meta.env.VITE_BACKEND_URL || window.location.origin
 
 function toWsUrl(base = WS_BASE) {
   let url

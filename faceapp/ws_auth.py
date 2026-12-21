@@ -3,7 +3,16 @@ from urllib.parse import parse_qs
 
 from django.contrib.auth.models import AnonymousUser
 from django.db import close_old_connections
+from channels.db import database_sync_to_async
 from rest_framework.authtoken.models import Token
+
+
+@database_sync_to_async
+def get_user_for_token(token_key):
+    try:
+        return Token.objects.select_related('user').get(key=token_key).user
+    except Token.DoesNotExist:
+        return AnonymousUser()
 
 
 class TokenAuthMiddleware:
@@ -20,11 +29,7 @@ class TokenAuthMiddleware:
         scope = dict(scope)
         scope['user'] = AnonymousUser()
         if token_key:
-            try:
-                token = Token.objects.select_related('user').get(key=token_key)
-                scope['user'] = token.user
-            except Token.DoesNotExist:
-                pass
+            scope['user'] = await get_user_for_token(token_key)
         await self.inner(scope, receive, send)
 
 

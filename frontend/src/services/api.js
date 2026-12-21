@@ -3,7 +3,10 @@ import router from '../router'
 
 // Production: VITE_BACKEND_URL=https://your-app.railway.app
 // Development: proxy via vite.config.js ke localhost:8000 (VITE_BACKEND_URL tidak perlu diset)
-const baseURL =
+const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+const isFaceAiProduction = window.location.hostname === 'face-recognition-gamma-teal.vercel.app'
+const productionBackend = 'https://face-recognition-production.up.railway.app'
+const baseURL = isLocalHost ? '/api' : isFaceAiProduction ? `${productionBackend}/api` :
     import.meta.env.VITE_BACKEND_URL ?
     `${import.meta.env.VITE_BACKEND_URL}/api` :
     '/api'

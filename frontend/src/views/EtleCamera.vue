@@ -147,7 +147,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Map View -->
-        <div v-show="activeTab === 'map'" class="card overflow-hidden">
+        <div v-show="activeTab === 'map'" class="card relative z-0 isolate overflow-hidden">
           <div ref="mapRef" class="w-full h-[500px] bg-gray-200 dark:bg-dark-700"></div>
         </div>
 

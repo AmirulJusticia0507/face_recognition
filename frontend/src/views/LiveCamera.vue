@@ -2,10 +2,12 @@
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import Swal from 'sweetalert2'
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { liveCameraApi } from '../services/api'
+import { useSidebarStore } from '../stores/sidebar'
 
 const mapRef = ref(null)
+const sidebarStore = useSidebarStore()
 let map = null
 let markers = []
 
@@ -22,9 +24,17 @@ const showSnapshots = ref(false)
 let stream = null
 
 const jogjaCenter = [-7.7956, 110.3695]
-const LOCATION_PINS_API = 'https://cctv.jogjaprov.go.id/api/v1/location-pins'
+const LOCATION_PINS_API = '/external-cctv/api/v1/location-pins'
 
 const filteredCameras = ref([])
+
+watch(
+  () => [sidebarStore.isCollapsed, sidebarStore.isMobileOpen],
+  async () => {
+    await nextTick()
+    setTimeout(() => map?.invalidateSize({ pan: false }), 320)
+  }
+)
 
 const fetchCameras = async () => {
   loading.value = true
@@ -240,7 +250,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Map View -->
-        <div v-show="activeTab === 'map'" class="card overflow-hidden">
+        <div v-show="activeTab === 'map'" class="card relative z-0 isolate overflow-hidden">
           <div ref="mapRef" class="w-full h-[500px] bg-gray-200 dark:bg-dark-700"></div>
         </div>
 
