@@ -133,7 +133,15 @@ WSGI_APPLICATION = 'core.wsgi.application'
 # local development can use the POSTGRES_* variables below.
 _database_url = os.environ.get('DATABASE_URL', '')
 
-if _database_url:
+_database_path = os.environ.get('DATABASE_PATH', '')
+if _database_path:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': _database_path,
+        }
+    }
+elif _database_url:
     # Railway, Fly.io, Render, or another managed PostgreSQL provider.
     import dj_database_url
     DATABASES = {'default': dj_database_url.parse(_database_url, conn_max_age=600)}

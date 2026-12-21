@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: .
+    restart: unless-stopped
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-local-docker-key-change-before-sharing}
+      DEBUG: ${DEBUG:-True}
+      DATABASE_PATH: /app/data/db.sqlite3
+      FRONTEND_URL: http://localhost:5173
+    volumes:
+      - face_data:/app/data
+      - face_media:/app/media
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  face_data:
+  face_media:
